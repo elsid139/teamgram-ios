@@ -91,7 +91,9 @@ public final class ViewController: UIViewController {
         if let result = animationCacheItem.advance(advance: .frames(1), requestedFormat: .rgba) {
             switch result.frame.format {
             case let .rgba(data, width, height, bytesPerRow):
-                let context = DrawingContext(size: CGSize(width: CGFloat(width), height: CGFloat(height)), scale: 1.0, opaque: false, bytesPerRow: bytesPerRow)
+                guard let context = DrawingContext(size: CGSize(width: CGFloat(width), height: CGFloat(height)), scale: 1.0, opaque: false, bytesPerRow: bytesPerRow) else {
+                    return
+                }
                     
                 data.withUnsafeBytes { bytes -> Void in
                     memcpy(context.bytes, bytes.baseAddress!, height * bytesPerRow)

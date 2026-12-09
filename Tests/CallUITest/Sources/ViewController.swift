@@ -42,7 +42,7 @@ public final class ViewController: UIViewController {
     )
     
     private var currentLayout: (size: CGSize, insets: UIEdgeInsets)?
-    private var viewLayoutTransition: Transition?
+    private var viewLayoutTransition: ComponentTransition?
     
     private var audioLevelTimer: Foundation.Timer?
     
@@ -173,13 +173,13 @@ public final class ViewController: UIViewController {
         }
     }
     
-    private func update(transition: Transition) {
+    private func update(transition: ComponentTransition) {
         if let (size, insets) = self.currentLayout {
             self.update(size: size, insets: insets, interfaceOrientation: self.interfaceOrientation, transition: transition)
         }
     }
     
-    private func update(size: CGSize, insets: UIEdgeInsets, interfaceOrientation: UIInterfaceOrientation, transition: Transition) {
+    private func update(size: CGSize, insets: UIEdgeInsets, interfaceOrientation: UIInterfaceOrientation, transition: ComponentTransition) {
         guard let callScreenView = self.callScreenView else {
             return
         }

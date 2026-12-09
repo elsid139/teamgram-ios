@@ -39,7 +39,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>{buildNumber}</string>
     """
 )
 
