@@ -13,6 +13,12 @@ load("//build-system/bazel-utils:plist_fragment.bzl",
 module_name = "AnimationCacheTest"
 
 filegroup(
+    name = "lottie_test_fixture",
+    srcs = ["Resources/Cat.json"],
+    visibility = ["//Tests/LottieMetalTest:__pkg__"],
+)
+
+filegroup(
     name = "AppResources",
     srcs = glob([
         "Resources/**/*",

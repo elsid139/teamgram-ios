@@ -31,21 +31,11 @@ load(
     "telegram_bazel_path",
 )
 
-filegroup(
-    name = "AppResources",
-    srcs = glob([
-        "Resources/**/*",
-    ], exclude = ["Resources/**/.*"]),
-)
-
 swift_library(
     name = "Lib",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
-    data = [
-        ":AppResources",
-    ],
     deps = [
         "//submodules/Display",
         "//submodules/MetalEngine",
@@ -157,9 +147,10 @@ plist_fragment(
 
 filegroup(
     name = "TestDataBundleFiles",
-    srcs = glob([
-        "TestData/*.json",
-    ]),
+    srcs = ["//Tests/AnimationCacheTest:lottie_test_fixture"] + glob(
+        ["TestData/*.json"],
+        allow_empty = True,
+    ),
     visibility = ["//visibility:public"],
 )
 
@@ -217,7 +208,6 @@ ios_application(
 
 xcodeproj(
     name = "LottieMetalTest_xcodeproj",
-    build_mode = "bazel",
     bazel_path = telegram_bazel_path,
     project_name = "LottieMetalTest",
     tags = ["manual"],
