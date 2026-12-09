@@ -157,4 +157,5 @@ ios_application(
         "//Tests/Common:Main",
         ":Lib",
     ],
+    visibility = ["//Tests:__pkg__"],
 )

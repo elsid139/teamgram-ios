@@ -52,7 +52,7 @@ public final class ViewController: UIViewController {
         let _ = try? FileManager.default.createDirectory(at: URL(fileURLWithPath: basePath), withIntermediateDirectories: true)
         self.cache = AnimationCacheImpl(basePath: basePath, allocateTempFile: {
             return basePath + "/\(Int64.random(in: 0 ... Int64.max))"
-        })
+        }, updateStorageStats: { _, _ in })
         
         let path = Bundle.main.path(forResource: "sticker", ofType: "webm")!
         
@@ -60,10 +60,10 @@ public final class ViewController: UIViewController {
         let _ = (self.cache!.get(sourceId: "Item\(Int64.random(in: 0 ... Int64.max))", size: scaledSize, fetch: { options in
             options.writer.queue.async {
                 if path.hasSuffix(".webm") {
-                    cacheVideoAnimation(path: path, width: Int(options.size.width), height: Int(options.size.height), writer: options.writer, firstFrameOnly: options.firstFrameOnly)
+                    cacheVideoAnimation(path: path, hintVP9: true, width: Int(options.size.width), height: Int(options.size.height), writer: options.writer, firstFrameOnly: options.firstFrameOnly, customColor: nil)
                 } else {
                     let data = try! Data(contentsOf: URL(fileURLWithPath: path))
-                    cacheLottieAnimation(data: data, width: Int(options.size.width), height: Int(options.size.height), keyframeOnly: false, writer: options.writer, firstFrameOnly: options.firstFrameOnly)
+                    cacheLottieAnimation(data: data, width: Int(options.size.width), height: Int(options.size.height), keyframeOnly: false, writer: options.writer, firstFrameOnly: options.firstFrameOnly, customColor: nil)
                 }
                 
                 options.writer.finish()
@@ -88,8 +88,8 @@ public final class ViewController: UIViewController {
             return
         }
         
-        if let frame = animationCacheItem.advance(advance: .frames(1), requestedFormat: .rgba) {
-            switch frame.format {
+        if let result = animationCacheItem.advance(advance: .frames(1), requestedFormat: .rgba) {
+            switch result.frame.format {
             case let .rgba(data, width, height, bytesPerRow):
                 let context = DrawingContext(size: CGSize(width: CGFloat(width), height: CGFloat(height)), scale: 1.0, opaque: false, bytesPerRow: bytesPerRow)
                     

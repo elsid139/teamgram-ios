@@ -36,6 +36,8 @@ public final class ViewController: UIViewController {
         localVideo: nil,
         remoteVideo: nil,
         isRemoteBatteryLow: false,
+        isEnergySavingEnabled: false,
+        isConferencePossible: false,
         enableVideoSharpening: false
     )
     
