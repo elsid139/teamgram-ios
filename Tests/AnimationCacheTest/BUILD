@@ -139,7 +139,10 @@ ios_application(
     bundle_id = "org.telegram.{}".format(module_name),
     families = ["iphone", "ipad"],
     minimum_os_version = "9.0",
-    provisioning_profile = "@build_configuration//provisioning:Wildcard.mobileprovision",
+    provisioning_profile = select({
+        "//Telegram:disableProvisioningProfilesSetting": None,
+        "//conditions:default": "@build_configuration//provisioning:Wildcard.mobileprovision",
+    }),
     infoplists = [
         ":AppInfoPlist",
         ":BuildNumberInfoPlist",

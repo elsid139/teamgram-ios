@@ -39,6 +39,7 @@ else
   exit 1
 fi
 
+export CXXFLAGS="$CFLAGS"
 # Common build steps
 mkdir build
 cd build

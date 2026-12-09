@@ -95,6 +95,7 @@ config_setting(
     flag_values = {
         ":disableProvisioningProfiles": "True",
     },
+    visibility = ["//visibility:public"],
 )
 
 config_setting(
