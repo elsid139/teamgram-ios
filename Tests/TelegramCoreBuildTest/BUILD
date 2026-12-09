@@ -27,6 +27,7 @@ swift_library(
     srcs = glob([
         "Sources/**/*.swift",
     ]),
+    copts = ["-parse-as-library"],
     data = [
     ],
     deps = [
