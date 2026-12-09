@@ -259,6 +259,15 @@ filegroup(
 )
 
 filegroup(
+    name = "CallUITestStringResources",
+    srcs = [
+        "Telegram-iOS/en.lproj/Localizable.strings",
+        "GeneratedPresentationStrings/Resources/PresentationStrings.data",
+    ],
+    visibility = ["//Tests/CallUITest:__pkg__"],
+)
+
+filegroup(
     name = "AppIntentVocabularyResources",
     srcs = glob([
         "Telegram-iOS/*.lproj/AppIntentVocabulary.plist",

@@ -161,6 +161,8 @@ ios_application(
     ],
     resources = [
         "//Tests/Common:LaunchScreen",
+        "//Telegram:CallUITestStringResources",
+        "//submodules/TelegramUI/Components/Calls/CallScreen:Assets",
     ],
     frameworks = [
     ],
