@@ -149,8 +149,11 @@ ios_application(
     name = "CallUITest",
     bundle_id = "org.telegram.Telegram-iOS",
     families = ["iphone", "ipad"],
-    minimum_os_version = "12.0",
-    provisioning_profile = "@build_configuration//provisioning:Telegram.mobileprovision",
+    minimum_os_version = "13.0",
+    provisioning_profile = select({
+        "//Telegram:disableProvisioningProfilesSetting": None,
+        "//conditions:default": "@build_configuration//provisioning:Telegram.mobileprovision",
+    }),
     infoplists = [
         ":AppInfoPlist",
         ":BuildNumberInfoPlist",
@@ -158,6 +161,8 @@ ios_application(
     ],
     resources = [
         "//Tests/Common:LaunchScreen",
+        "//Telegram:CallUITestStringResources",
+        "//submodules/TelegramUI/Components/Calls/CallScreen:Assets",
     ],
     frameworks = [
     ],
@@ -170,7 +175,6 @@ ios_application(
 
 xcodeproj(
     name = "CallUITest_xcodeproj",
-    build_mode = "bazel",
     bazel_path = telegram_bazel_path,
     project_name = "CallUITest",
     tags = ["manual"],

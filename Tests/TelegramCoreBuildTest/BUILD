@@ -27,6 +27,7 @@ swift_library(
     srcs = glob([
         "Sources/**/*.swift",
     ]),
+    copts = ["-parse-as-library"],
     data = [
     ],
     deps = [
@@ -39,7 +40,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>{buildNumber}</string>
     """
 )
 
@@ -134,7 +135,7 @@ ios_application(
     name = module_name,
     bundle_id = "ph.telegra.Telegraph",
     families = ["iphone", "ipad"],
-    minimum_os_version = "11.0",
+    minimum_os_version = "13.0",
     provisioning_profile = None,
     infoplists = [
         ":AppInfoPlist",

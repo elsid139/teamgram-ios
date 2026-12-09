@@ -13,6 +13,12 @@ load("//build-system/bazel-utils:plist_fragment.bzl",
 module_name = "AnimationCacheTest"
 
 filegroup(
+    name = "lottie_test_fixture",
+    srcs = ["Resources/Cat.json"],
+    visibility = ["//Tests/LottieMetalTest:__pkg__"],
+)
+
+filegroup(
     name = "AppResources",
     srcs = glob([
         "Resources/**/*",
@@ -138,8 +144,11 @@ ios_application(
     name = module_name,
     bundle_id = "org.telegram.{}".format(module_name),
     families = ["iphone", "ipad"],
-    minimum_os_version = "9.0",
-    provisioning_profile = "@build_configuration//provisioning:Wildcard.mobileprovision",
+    minimum_os_version = "13.0",
+    provisioning_profile = select({
+        "//Telegram:disableProvisioningProfilesSetting": None,
+        "//conditions:default": "@build_configuration//provisioning:Wildcard.mobileprovision",
+    }),
     infoplists = [
         ":AppInfoPlist",
         ":BuildNumberInfoPlist",
@@ -154,4 +163,5 @@ ios_application(
         "//Tests/Common:Main",
         ":Lib",
     ],
+    visibility = ["//Tests:__pkg__"],
 )

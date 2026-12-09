@@ -31,21 +31,11 @@ load(
     "telegram_bazel_path",
 )
 
-filegroup(
-    name = "AppResources",
-    srcs = glob([
-        "Resources/**/*",
-    ], exclude = ["Resources/**/.*"]),
-)
-
 swift_library(
     name = "Lib",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
-    data = [
-        ":AppResources",
-    ],
     deps = [
         "//submodules/Display",
         "//submodules/MetalEngine",
@@ -157,9 +147,10 @@ plist_fragment(
 
 filegroup(
     name = "TestDataBundleFiles",
-    srcs = glob([
-        "TestData/*.json",
-    ]),
+    srcs = ["//Tests/AnimationCacheTest:lottie_test_fixture"] + glob(
+        ["TestData/*.json"],
+        allow_empty = True,
+    ),
     visibility = ["//visibility:public"],
 )
 
@@ -191,8 +182,11 @@ ios_application(
     name = "LottieMetalTest",
     bundle_id = "ph.telegra.Telegraph",
     families = ["iphone", "ipad"],
-    minimum_os_version = "12.0",
-    provisioning_profile = "@build_configuration//provisioning:Telegram.mobileprovision",
+    minimum_os_version = "13.0",
+    provisioning_profile = select({
+        "//Telegram:disableProvisioningProfilesSetting": None,
+        "//conditions:default": "@build_configuration//provisioning:Telegram.mobileprovision",
+    }),
     infoplists = [
         ":AppInfoPlist",
         ":BuildNumberInfoPlist",
@@ -214,7 +208,6 @@ ios_application(
 
 xcodeproj(
     name = "LottieMetalTest_xcodeproj",
-    build_mode = "bazel",
     bazel_path = telegram_bazel_path,
     project_name = "LottieMetalTest",
     tags = ["manual"],

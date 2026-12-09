@@ -95,6 +95,7 @@ config_setting(
     flag_values = {
         ":disableProvisioningProfiles": "True",
     },
+    visibility = ["//visibility:public"],
 )
 
 config_setting(
@@ -255,6 +256,15 @@ filegroup(
     ] + [
         "{}.lproj/Localizable.strings".format(language) for language in empty_languages
     ],
+)
+
+filegroup(
+    name = "CallUITestStringResources",
+    srcs = [
+        "Telegram-iOS/en.lproj/Localizable.strings",
+        "GeneratedPresentationStrings/Resources/PresentationStrings.data",
+    ],
+    visibility = ["//Tests/CallUITest:__pkg__"],
 )
 
 filegroup(
